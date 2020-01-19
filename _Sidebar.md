@@ -1,5 +1,5 @@
-Home
-Usage
-Usage: Replace Entire Method
-Usage: Replace Code Blocks
-Usage: Modify Code Blocks
+* [Home](https://github.com/garrettluskey/HarmonyTranspilerTools/wiki)
+* Usage
+  * Replace Entire Method
+  * Replace Code Blocks
+  * Modify Code Blocks
