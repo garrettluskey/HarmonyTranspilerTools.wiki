@@ -3,4 +3,4 @@
   * [Replace Entire Method](https://github.com/garrettluskey/HarmonyTranspilerTools/wiki/Replace-Entire-Method)
   * Replace Code Blocks
   * Modify Code Blocks
-  * Caveats and Class Variables
+  * [Caveats and Class Variables](https://github.com/garrettluskey/HarmonyTranspilerTools/wiki/Caveats-and-Class-Variables)
