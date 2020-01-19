@@ -3,3 +3,4 @@
   * Replace Entire Method
   * Replace Code Blocks
   * Modify Code Blocks
+  * Caveats and Class Variables
