@@ -1,93 +1,41 @@
-# Basic Statement Replacement
+These tools are for strict use within the transpiler method. All modifications to the IL instructions are done internally to the ILTool `instructions` property. To apply modifications simply return the `instructions` from your ILTool instance.
 
-Let's say we have some compiled class with some method that we want to change the functionality of:
-```C#
-public class DummyCompiledClass
-{
-    public bool SomeMethod()
-    {
-        return false;
-    }
-}
-```
-
-In this example, let's change `return false` to `return true`.
-
-To do this we need a couple of things, a transpiler and a method to replace this statement.
-
-For the transpiler, we will be using macros to define it.
+## ILTool Methods
 
 ```C#
-[HarmonyPatch(typeof(DummyCompiledClass))]
-[HarmonyPatch("SomeMethod")]
-public static class DummyHarmonyClass
-{
-    public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instr)
-    {
+/// <summary>
+/// Replaces an entire function with another
+/// </summary>
+/// <param name="method">Method used for replacement</param>
+void ReplaceMethod(MethodInfo method)
 
-    }
-}
-```
+/// <summary>
+/// Places additional CodeBlock statements after all instances of codeBlockToFind statements.
+/// </summary>
+/// <param name="codeBlockToFind">Code block to search for in instructions list</param>
+/// <param name="additionCodeBlock">Code block to add in instructions list</param>
+/// <remarks>This method removes entry nop and void return from additionCodeBlock statements</remarks>
+void AddCodeBlockAfter(MethodInfo codeBlockToFind, MethodInfo additionCodeBlock)
 
-This transpiler will be called when `harmony.PatchAll()` is called.
+/// <summary>
+/// Places additional CodeBlock statements before all instances of codeBlockToFind statements.
+/// </summary>
+/// <param name="codeBlockToFind">Code block to search for in instructions list</param>
+/// <param name="additionCodeBlock">Code block to add in instructions list</param>
+/// <remarks>This method removes entry nop and void return from additionCodeBlock statements</remarks>
+AddCodeBlockBefore(MethodInfo codeBlockToFind, MethodInfo additionCodeBlock)
 
-As for the method we will use to replace, we will need a class preferably inheriting from the compiled class. _See [Caveats and Class Variables](https://github.com/garrettluskey/HarmonyTranspilerTools/wiki/Caveats-and-Class-Variables) for this reason_. This class will contain the method we want to use for replacement.
+/// <summary>
+/// Replaces all instances of codeBlockToFind with replacementCodeBlock
+/// </summary>
+/// <param name="codeBlockToFind"></param>
+/// <param name="replacementCodeBlock"></param>
+void ReplaceAllCodeBlocks(MethodInfo codeBlockToFind, MethodInfo replacementCodeBlock)
 
-```C#
-public class DummyModClass : DummyCompiledClass
-{
-    public bool ReplacementMethod()
-    {
-        return true;
-    }
-}
-```
-
-This class and method can be named anything as it will be referenced below in the transpiler. All we need to do in this example is to replace the current IL code from the **SomeMethod** method from **DummyCompiledClass** with the IL code from **ReplacementMethod** from **DummyModClass**. This is done by converting the MethodInfo of **ReplacementMethod** to IL code and then replaced in the transpiler.
-
-```C#
-[HarmonyPatch(typeof(DummyCompiledClass))]
-[HarmonyPatch("SomeMethod")]
-public static class DummyHarmonyClass
-{
-    public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instr)
-    {
-            MethodInfo replacementMethodInfo = typeof(DummyModClass).GetMethod("ReplacementMethod");
-            
-            List<CodeInstruction> newInstr = ILTool.MethodToILInstructions(replacementMethodInfo);
-
-            return newInstr;
-    }
-}
-```
-
-Now after `harmony.PatchAll()` is called, **SomeMethod** will always return true.
-
-## Example Code
-```C#
-using Harmony;
-using HarmonyTranspilerTools;
-// Remember to include the application you are patching
-
-[HarmonyPatch(typeof(DummyCompiledClass))]
-[HarmonyPatch("SomeMethod")]
-public static class DummyHarmonyClass
-{
-    public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instr)
-    {
-            MethodInfo replacementMethodInfo = typeof(DummyModClass).GetMethod("SomeMethod");
-            
-            List<CodeInstruction> newInstr = ILTool.MethodToILInstructions(replacementMethodInfo);
-
-            return newInstr;
-    }
-}
-
-public class DummyModClass : DummyCompiledClass
-{
-    public bool ReplacementMethod()
-    {
-        return true;
-    }
-}
+/// <summary>
+/// Removes given code block from instructions
+/// </summary>
+/// <param name="codeBlockToFind">Code block to remove for in instructions list</param>
+/// <remarks>This method removes entry nop and void return from codeBlockToFind statements</remarks>
+void RemoveCodeBlock(MethodInfo codeBlockToRemove)
 ```
