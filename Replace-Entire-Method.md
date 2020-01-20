@@ -52,9 +52,10 @@ public static class DummyHarmonyClass
     {
             MethodInfo replacementMethodInfo = typeof(DummyModClass).GetMethod("ReplacementMethod");
             
-            List<CodeInstruction> newInstr = ILTool.MethodToILInstructions(replacementMethodInfo);
+            ILTool tool = new ILTool(instr);
+            tool.ReplaceMethod(info);
 
-            return newInstr;
+            return tool.instructions;
     }
 }
 ```
