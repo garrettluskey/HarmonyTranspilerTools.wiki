@@ -74,11 +74,12 @@ public static class DummyHarmonyClass
 {
     public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instr)
     {
-            MethodInfo replacementMethodInfo = typeof(DummyModClass).GetMethod("SomeMethod");
+            MethodInfo replacementMethodInfo = typeof(DummyModClass).GetMethod("ReplacementMethod");
             
-            List<CodeInstruction> newInstr = ILTool.MethodToILInstructions(replacementMethodInfo);
+            ILTool tool = new ILTool(instr);
+            tool.ReplaceMethod(info);
 
-            return newInstr;
+            return tool.instructions;
     }
 }
 
