@@ -74,6 +74,24 @@ using Harmony;
 using HarmonyTranspilerTools;
 // Remember to include the application you are patching
 
+// Class from application you are modding
+public class DummyCompiledClass
+{
+    public bool SomeMethod()
+    {
+        // Replace with true
+        return false;
+    }
+}
+
+public class DummyModClass : DummyCompiledClass
+{
+    public bool ReplacementMethod()
+    {
+        return true;
+    }
+}
+
 [HarmonyPatch(typeof(DummyCompiledClass))]
 [HarmonyPatch("SomeMethod")]
 public static class DummyHarmonyClass
@@ -86,14 +104,6 @@ public static class DummyHarmonyClass
             tool.ReplaceMethod(info);
 
             return tool.instructions;
-    }
-}
-
-public class DummyModClass : DummyCompiledClass
-{
-    public bool ReplacementMethod()
-    {
-        return true;
     }
 }
 ```
