@@ -1,3 +1,9 @@
+Replaces an entire function with another
+```C#
+void ReplaceMethod(MethodInfo method)
+```
+
+## Example
 Let's say we have some compiled class with some method that we want to change the functionality of:
 ```C#
 public class DummyCompiledClass
