@@ -41,8 +41,10 @@ public void ReplaceAllCodeBlocks(MethodInfo codeBlockToFind, MethodInfo replacem
 ```C#
 public void RemoveCodeBlock(MethodInfo codeBlockToRemove)
 ```
-<br />
 
+***
+
+<br />
 
 ## Example
 Let's say we have some compiled class with some method that we want to change the functionality of:
